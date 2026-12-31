@@ -1,0 +1,48 @@
+<!Index.>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhagat Cafe</title>
+  <style>
+    :root { --bg: #14100d; --card: #211a15; --accent: #d99b52; --text: #f7f1ea; --muted: #cbbba8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { padding: 4rem 1.5rem; text-align: center; background: linear-gradient(180deg, #2a1f18, var(--bg)); }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); color: var(--accent); margin-bottom: .5rem; }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card { background: var(--card); padding: 1.25rem; border-radius: 12px; border: 1px solid #382c24; }
+    .price { color: var(--accent); font-weight: 700; float: right; }
+    .muted { color: var(--muted); font-size: .95rem; }
+    .btn { display: inline-block; margin-top: 1.25rem; padding: .75rem 1.4rem; border-radius: 8px; background: var(--accent); color: #14100d; font-weight: 700; text-decoration: none; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); border-top: 1px solid #2b221c; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bhagat Cafe</h1>
+    <p class="muted">Freshly roasted coffee, warm bites, and cozy vibes.</p>
+    <p class="muted" style="margin-top:.35rem;">Owner: <strong>Himesh Bhagwat</strong></p>
+    <a class="btn" href="#menu">View Menu</a>
+  </header>
+  <main class="container">
+    <section id="menu">
+      <h2>Menu Highlights</h2>
+      <div class="grid">
+        <div class="card"><span class="price">$3.50</span><h3>Espresso</h3><p class="muted">Rich double shot with caramel notes.</p></div>
+        <div class="card"><span class="price">$4.75</span><h3>Cappuccino</h3><p class="muted">Velvety steamed milk over dark roast.</p></div>
+        <div class="card"><span class="price">$6.50</span><h3>Avocado Toast</h3><p class="muted">Sourdough, chili flakes, lemon squeeze.</p></div>
+      </div>
+    </section>
+    <section id="visit" style="margin-top:2.5rem;">
+      <h2>Visit Us</h2>
+      <div class="card">
+        <p class="muted">Open daily 7:00 AM – 9:00 PM · Owner: Himesh Bhagwat</p>
+        <p class="muted">Orders: hello@bhagwatcafe.example</p>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Bhagat Cafe · Owned by Himesh Bhagat</footer>
+</body>
+</html>
