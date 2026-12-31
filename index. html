@@ -1,0 +1,290 @@
+ <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhagat Cafe — Order Online</title>
+<meta name="claude:search" content="Online ordering page for Bhagat Cafe, a Nepali-themed cafe. Lists a menu of chiya, coffee, momo, sekuwa, thakali set and other dishes priced Rs 150–700, with quantity steppers, a running cart total, and a checkout form that sends the order as a WhatsApp message. Warm maroon, gold and cream Nepali cultural styling with prayer-flag accent colors.">
+<style>
+:root{
+  --bg:#FBF3E7; --surface:#FFFFFF; --text:#2A1810; --muted:#7A6450;
+  --maroon:#8B1E3F; --maroon-dark:#6B1630; --gold:#C9A227; --border:#E8D9C3;
+  --blue:#003893; --green:#2E7D32; --cart-bg:#FFFDF9;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1C1410; --surface:#2A1F18; --text:#F3E8D8; --muted:#C2AD93;
+    --border:#4A3A2A; --cart-bg:#241A14;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1C1410; --surface:#2A1F18; --text:#F3E8D8; --muted:#C2AD93;
+  --border:#4A3A2A; --cart-bg:#241A14;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif}
+.flags{height:8px;display:flex}
+.flags span{flex:1}
+header{position:sticky;top:0;z-index:20;background:var(--maroon);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.logo{color:#FBF3E7;font-size:22px;font-weight:700;letter-spacing:.02em}
+.logo b{color:var(--gold)}
+.cart-btn{background:var(--gold);color:#2A1810;border:none;border-radius:20px;padding:10px 18px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.badge{background:#2A1810;color:var(--gold);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.hero{padding:44px 20px 32px;text-align:center;position:relative;overflow:hidden;background:
+  radial-gradient(circle at 15% 20%, rgba(0,56,147,.16), transparent 42%),
+  radial-gradient(circle at 85% 15%, rgba(139,30,63,.18), transparent 45%),
+  radial-gradient(circle at 50% 95%, rgba(201,162,39,.20), transparent 45%);}
+.hero::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><g fill=%22none%22 stroke=%22%23C9A227%22 stroke-width=%221.2%22 opacity=%220.5%22><circle cx=%2260%22 cy=%2260%22 r=%2222%22/><circle cx=%2260%22 cy=%2260%22 r=%2234%22/><path d=%22M60 26 Q74 60 60 94 Q46 60 60 26Z%22 stroke=%22%238B1E3F%22/></g></svg>');
+  background-size:120px 120px;}
+.hero *{position:relative}
+.hero h1{font-size:32px;margin:0 0 8px;color:var(--maroon-dark)}
+:root[data-theme="dark"] .hero h1, @media (prefers-color-scheme:dark){.hero h1{color:var(--gold)}}
+.hero p{color:var(--muted);margin:0;font-size:15px}
+.promo{max-width:760px;margin:0 auto 8px;padding:0 20px}
+.promo-card{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));border-radius:12px;padding:12px;color:#fff;overflow:hidden}
+.promo-img{width:84px;height:84px;object-fit:cover;border-radius:8px;flex-shrink:0;border:2px solid var(--gold)}
+.promo-text{flex:1}
+.promo-badge{display:inline-block;background:var(--gold);color:#2A1810;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:2px 8px;margin-bottom:6px}
+.promo-name{font-weight:700;font-size:15px;margin-bottom:2px}
+.promo-price{font-size:13px;color:#F3E8D8}
+.promo-add{background:var(--gold);color:#2A1810;border:none;border-radius:16px;padding:8px 16px;font-weight:700;font-size:12px;cursor:pointer;flex-shrink:0}
+.container{max-width:760px;margin:0 auto;padding:0 20px 140px}
+.cat-title{font-size:20px;margin:36px 0 14px;color:var(--maroon-dark);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:4px}
+@media (prefers-color-scheme:dark){.cat-title{color:var(--gold)}}
+.item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.item-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.item-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+.item-bottom{display:flex;align-items:center;justify-content:flex-end}
+.item-name{font-weight:600;font-size:15px}
+.diet-dot{display:inline-flex;width:13px;height:13px;border:1.5px solid var(--green);border-radius:3px;align-items:center;justify-content:center;margin-right:6px;vertical-align:middle}
+.diet-dot.nonveg{border-color:#A6342E}
+.diet-dot i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.diet-dot.nonveg i{background:#A6342E;border-radius:50%}
+.item-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+.spice{display:inline-flex;gap:2px;margin-left:8px;vertical-align:middle}
+.spice svg{width:11px;height:11px}
+.tag-popular{display:inline-block;font-size:10px;font-weight:700;background:var(--blue);color:#fff;border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.item-tag{display:inline-block;font-size:10px;font-weight:700;background:var(--gold);color:#2A1810;border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.item-price{color:var(--maroon);font-weight:700;font-size:14px;margin-top:4px}
+.stepper{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.stepper button{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:18px;cursor:pointer}
+.stepper span{min-width:18px;text-align:center;font-weight:600}
+.cart-panel{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
+.cart-panel.open{display:flex;justify-content:flex-end}
+.cart-sheet{background:var(--cart-bg);width:min(420px,100%);height:100%;padding:24px 20px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.cart-sheet h2{margin:0;font-size:22px;color:var(--maroon-dark)}
+@media (prefers-color-scheme:dark){.cart-sheet h2{color:var(--gold)}}
+.close-btn{align-self:flex-end;background:none;border:none;font-size:22px;color:var(--text);cursor:pointer}
+.cart-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:8px 0;font-size:14px}
+.cart-empty{color:var(--muted);text-align:center;padding:30px 0}
+.total-row{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding-top:10px;color:var(--maroon)}
+label{display:block;font-size:13px;font-weight:600;margin-top:12px;margin-bottom:5px}
+input,select{width:100%;padding:11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px}
+.order-btn{margin-top:16px;background:var(--green);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.order-btn:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.dock{position:fixed;left:0;right:0;bottom:0;bottom:env(safe-area-inset-bottom,0px);background:var(--maroon);color:#fff;padding:14px 20px;display:none;align-items:center;justify-content:space-between;z-index:15}
+.dock.show{display:flex}
+.dock button{background:var(--gold);color:#2A1810;border:none;border-radius:20px;padding:10px 20px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px;border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.cart-panel{transition:background .2s}}
+</style>
+</head>
+<body>
+
+<div class="flags"><span style="background:#003893"></span><span style="background:#FBF3E7"></span><span style="background:#8B1E3F"></span><span style="background:#2E7D32"></span><span style="background:#C9A227"></span></div>
+
+<header>
+  <div class="logo">Bhagat <b>Cafe</b></div>
+  <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="badge" id="headCount">0</span></button>
+</header>
+
+<div class="hero">
+  <h1>Order Online</h1>
+  <p>Authentic Nepali flavors, ready for pickup or delivery</p>
+</div>
+
+<div class="container" id="menu"></div>
+
+<div class="dock" id="dock">
+  <span id="dockText">0 items · Rs 0</span>
+  <button onclick="openCart()">View Cart</button>
+</div>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-sheet">
+    <button class="close-btn" onclick="closeCart()" aria-label="Close cart">✕</button>
+    <h2>Your Order</h2>
+    <div id="cartList"></div>
+    <div class="total-row"><span>Total</span><span id="cartTotal">Rs 0</span></div>
+
+    <label for="custName">Your Name</label>
+    <input id="custName" type="text" placeholder="Full name">
+
+    <label for="custPhone">Phone Number</label>
+    <input id="custPhone" type="tel" placeholder="98XXXXXXXX">
+
+    <label for="orderType">Order Type</label>
+    <select id="orderType">
+      <option value="Pickup">Pickup</option>
+      <option value="Delivery">Delivery</option>
+    </select>
+
+    <label for="custAddress" id="addrLabel" style="display:none">Delivery Address</label>
+    <input id="custAddress" type="text" placeholder="Street, area, landmark" style="display:none">
+
+    <button class="order-btn" id="orderBtn" onclick="placeOrder()">📲 Send Order via WhatsApp</button>
+    <div class="hint">You'll be taken to WhatsApp to confirm your order with us.</div>
+  </div>
+</div>
+
+<footer>© 2026 Bhagat Cafe · Phone: [YOUR PHONE NUMBER] · [YOUR ADDRESS]</footer>
+
+<script>
+const WHATSAPP_NUMBER = "977XXXXXXXXXX"; // TODO: replace with the cafe's real WhatsApp number
+
+const menu = [
+  {cat:"Beverages", items:[
+    {id:"chiya", name:"Masala Chiya", price:150, img:"/_blob/97b20280dcc478cb7fe851988fb64e35"},
+    {id:"coffee", name:"Nepali Black Coffee", price:180, img:"/_blob/a7c12c27de065e8f26091d4ddd1a257c"},
+    {id:"cocoa", name:"Himalayan Hot Chocolate", price:250, img:"/_blob/7a8c708c2829b0cb500ebbfd7e15c9e4"},
+  ]},
+  {cat:"Snacks & Starters", items:[
+    {id:"vmomo", name:"Veg Momo (10 pcs)", price:280, img:"/_blob/9c66c7103a96ead42dcde268afb5b4fa"},
+    {id:"cmomo", name:"Chicken Momo (10 pcs)", price:350, img:"/_blob/919774e899161a2fd52d834e10c4c896"},
+    {id:"sekuwa", name:"Sekuwa Platter", price:450, img:"/_blob/008d62eff8d1e425c781b6506692b00c"},
+  ]},
+  {cat:"Mains", items:[
+    {id:"thakali", name:"Thakali Khana Set", price:550},
+    {id:"choila", name:"Chicken Choila with Chiura", price:500, img:"/_blob/3d3e6acd4a721226e99ed5df5ddaace4"},
+    {id:"special", name:"Bhagat Special Thali", price:700, tag:"Chef's Special", img:"/_blob/9f0c549c90baa40a1bca295e868fc5bf"},
+  ]},
+  {cat:"Desserts", items:[
+    {id:"selroti", name:"Sel Roti with Honey", price:200, img:"/_blob/04234dadc456c5695d09f33a336603d3"},
+  ]},
+];
+
+let cart = {};
+
+function render(){
+  const menuEl = document.getElementById("menu");
+  menuEl.innerHTML = "";
+  menu.forEach(section=>{
+    const h = document.createElement("h2");
+    h.className = "cat-title";
+    h.textContent = section.cat;
+    menuEl.appendChild(h);
+    section.items.forEach(item=>{
+      const qty = cart[item.id] || 0;
+      const row = document.createElement("div");
+      row.className = "item";
+      row.innerHTML = `
+        <div class="item-top">
+          <div>
+            <div class="item-name">${item.name}${item.tag ? `<span class="item-tag">${item.tag}</span>` : ""}</div>
+            <div class="item-price">Rs ${item.price}</div>
+          </div>
+        </div>
+        ${item.img ? `<img class="item-img" src="${item.img}" alt="${item.name}">` : ""}
+        <div class="item-bottom">
+          <div class="stepper">
+            <button aria-label="Remove one ${item.name}" onclick="changeQty('${item.id}', -1)">−</button>
+            <span>${qty}</span>
+            <button aria-label="Add one ${item.name}" onclick="changeQty('${item.id}', 1)">+</button>
+          </div>
+        </div>`;
+      menuEl.appendChild(row);
+    });
+  });
+  updateDock();
+  updateCartSheet();
+}
+
+function findItem(id){
+  for(const s of menu){ const f = s.items.find(i=>i.id===id); if(f) return f; }
+}
+
+function changeQty(id, delta){
+  const next = (cart[id]||0) + delta;
+  if(next <= 0){ delete cart[id]; } else { cart[id] = next; }
+  render();
+}
+
+function cartEntries(){
+  return Object.entries(cart).map(([id,qty])=>({item:findItem(id), qty}));
+}
+
+function cartTotal(){
+  return cartEntries().reduce((sum,e)=>sum + e.item.price*e.qty, 0);
+}
+
+function updateDock(){
+  const entries = cartEntries();
+  const count = entries.reduce((s,e)=>s+e.qty,0);
+  document.getElementById("headCount").textContent = count;
+  const dock = document.getElementById("dock");
+  if(count>0){
+    dock.classList.add("show");
+    document.getElementById("dockText").textContent = `${count} item${count>1?"s":""} · Rs ${cartTotal()}`;
+  } else {
+    dock.classList.remove("show");
+  }
+}
+
+function updateCartSheet(){
+  const list = document.getElementById("cartList");
+  const entries = cartEntries();
+  if(entries.length===0){
+    list.innerHTML = '<div class="cart-empty">Your cart is empty. Add something tasty!</div>';
+  } else {
+    list.innerHTML = entries.map(e=>`
+      <div class="cart-row">
+        <span>${e.item.name} × ${e.qty}</span>
+        <span>Rs ${e.item.price*e.qty}</span>
+      </div>`).join("");
+  }
+  document.getElementById("cartTotal").textContent = "Rs " + cartTotal();
+  document.getElementById("orderBtn").disabled = entries.length===0;
+}
+
+function openCart(){ document.getElementById("cartPanel").classList.add("open"); }
+function closeCart(){ document.getElementById("cartPanel").classList.remove("open"); }
+
+document.getElementById("orderType").addEventListener("change", (e)=>{
+  const isDelivery = e.target.value === "Delivery";
+  document.getElementById("addrLabel").style.display = isDelivery ? "block" : "none";
+  document.getElementById("custAddress").style.display = isDelivery ? "block" : "none";
+});
+
+function placeOrder(){
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const type = document.getElementById("orderType").value;
+  const address = document.getElementById("custAddress").value.trim();
+  const entries = cartEntries();
+  if(entries.length===0) return;
+
+  let msg = `New order from Bhagat Cafe website:%0A`;
+  entries.forEach(e=>{ msg += `- ${e.item.name} x${e.qty} (Rs ${e.item.price*e.qty})%0A`; });
+  msg += `Total: Rs ${cartTotal()}%0A`;
+  msg += `Order type: ${type}%0A`;
+  if(name) msg += `Name: ${name}%0A`;
+  if(phone) msg += `Phone: ${phone}%0A`;
+  if(type==="Delivery" && address) msg += `Address: ${address}%0A`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+}
+
+render();
+</script>
+</body>
+</html>
